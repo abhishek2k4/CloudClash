@@ -167,7 +167,6 @@ export default function App() {
           <a href="#built-for" onClick={() => setMobileNavOpen(false)}>Use cases</a>
         </nav>
         <div className="landing-header-actions">
-          <span className="live-arena-pill"><i /> LIVE ARENA</span>
           {session ? (
             <div className="account-header">
               <span className="header-account-email" title={session.user?.email}>{session.user?.email || "Account"}</span>

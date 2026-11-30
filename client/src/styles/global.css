@@ -2834,7 +2834,7 @@ body:has(.landing-shell) #root {
   align-items: center;
   padding: 90px 20px 100px;
   margin: 0 calc(clamp(22px, 6.3vw, 100px) * -1);
-  background: var(--cc-yellow);
+  /* background: var(--cc-yellow); */
   text-align: center;
 }
 
