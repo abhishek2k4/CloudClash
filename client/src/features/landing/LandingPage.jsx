@@ -1,3 +1,5 @@
+import "./LandingPage.css";
+
 export default function LandingPage({
   authToast,
   setAuthToast,
