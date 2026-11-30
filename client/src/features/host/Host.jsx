@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { socket } from "../../services/socket";
 import { getSession } from "../../services/auth";
+import getInitials from "../../shared/utils/getInitials";
 
 
 const blankQuestion = (round = 1) => ({
