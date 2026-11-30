@@ -12,13 +12,7 @@ const blankQuestion = (round = 1) => ({
   explanation: ""
 });
 
-const getInitials = (name = "") =>
-  name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() || "")
-    .join("") || "PL";
+
 
 export default function Host({ onHome, onActivityChange }) {
   const [connected, setConnected] = useState(false);
