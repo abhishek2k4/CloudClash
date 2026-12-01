@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import "./Host.css";
 import { socket } from "../../services/socket";
-import { getSession } from "../../services/auth";
 import HostRoomSetup from "./components/HostRoomSetup";
 import HostMethodSelection from "./components/HostMethodSelection";
 import HostCsvUpload from "./components/HostCsvUpload";
@@ -13,6 +12,7 @@ import HostLeaderboard from "./components/HostLeaderboard";
 import HostLobby from "./components/HostLobby";
 import HostFinishedActions from "./components/HostFinishedActions";
 import useHostSocket from "./hooks/useHostSocket";
+import useHostArchives from "./hooks/useHostArchives";
 
 
 const blankQuestion = (round = 1) => ({
@@ -59,11 +59,7 @@ export default function Host({ onHome, onActivityChange }) {
   const [roundUploads, setRoundUploads] = useState({});
   const [roundFilenames, setRoundFilenames] = useState({});
   const [copied, setCopied] = useState(false);
-  const [archives, setArchives] = useState([]);
-  const [archivesLoading, setArchivesLoading] = useState(false);
-  const [archivesError, setArchivesError] = useState("");
   const [expandedArchiveId, setExpandedArchiveId] = useState(null);
-  const [archivesVersion, setArchivesVersion] = useState(0);
 
   const apply = useCallback((response) => {
     if (!response?.success) {
@@ -122,6 +118,8 @@ export default function Host({ onHome, onActivityChange }) {
     setStage(response.roomCode ? "control" : "room");
   }, []);
 
+  const { archives, archivesLoading, archivesError, setArchivesError, setArchivesVersion } = useHostArchives(authenticated);
+
   const connected = useHostSocket({
     apply,
     setError,
@@ -138,27 +136,6 @@ export default function Host({ onHome, onActivityChange }) {
     setArchivesVersion,
     setArchivesError
   });
-
-  useEffect(() => {
-    if (!authenticated) return;
-    let cancelled = false;
-    setArchivesLoading(true);
-    setArchivesError("");
-    getSession().then(async (current) => {
-      if (!current?.accessToken) throw new Error("Please sign in again to load your quiz archives.");
-      const response = await fetch(`${import.meta.env.VITE_SERVER_URL}/api/archives`, {
-        headers: { Authorization: `Bearer ${current.accessToken}` }
-      });
-      const payload = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(payload.error || "Could not load quiz archives.");
-      if (!cancelled) setArchives(Array.isArray(payload.archives) ? payload.archives : []);
-    }).catch((err) => {
-      if (!cancelled) setArchivesError(err.message || "Could not load quiz archives.");
-    }).finally(() => {
-      if (!cancelled) setArchivesLoading(false);
-    });
-    return () => { cancelled = true; };
-  }, [authenticated, archivesVersion]);
 
   useEffect(() => {
     setError("");
