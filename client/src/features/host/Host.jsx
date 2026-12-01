@@ -27,6 +27,14 @@ const blankQuestion = (round = 1) => ({
 
 
 
+const defaultQuizSettings = () => ({
+  roundSeconds: { 1: 15, 2: 25 },
+  marks: { 1: 10, 2: 20 },
+  speedBonusPercent: 10,
+  eliminationEnabled: false,
+  advanceCounts: { 1: 0, 2: 0 }
+});
+
 export default function Host({ onHome, onActivityChange }) {
   const [authenticated, setAuthenticated] = useState(false);
   const [stage, setStage] = useState("room");
@@ -35,13 +43,7 @@ export default function Host({ onHome, onActivityChange }) {
   const [status, setStatus] = useState("idle");
   const [rounds, setRounds] = useState(2);
   const [activeConfigRound, setActiveConfigRound] = useState(1);
-  const [settings, setSettings] = useState({
-    roundSeconds: { 1: 15, 2: 25 },
-    marks: { 1: 10, 2: 20 },
-    speedBonusPercent: 10,
-    eliminationEnabled: false,
-    advanceCounts: { 1: 0, 2: 0 }
-  });
+  const [settings, setSettings] = useState(defaultQuizSettings);
   const [participants, setParticipants] = useState([]);
   const [counts, setCounts] = useState({});
   const [round, setRound] = useState(0);
@@ -77,10 +79,7 @@ export default function Host({ onHome, onActivityChange }) {
       setStatus("idle");
       setRounds(2);
       setActiveConfigRound(1);
-      setSettings({
-        roundSeconds: { 1: 15, 2: 25 },
-        marks: { 1: 10, 2: 20 }
-      });
+      setSettings(defaultQuizSettings());
       setParticipants([]);
       setCounts({});
       setRound(0);
@@ -627,13 +626,7 @@ export default function Host({ onHome, onActivityChange }) {
             setStatus("idle");
             setRounds(2);
             setActiveConfigRound(1);
-            setSettings({
-              roundSeconds: { 1: 15, 2: 25 },
-              marks: { 1: 10, 2: 20 },
-              speedBonusPercent: 10,
-              eliminationEnabled: false,
-              advanceCounts: { 1: 0, 2: 0 }
-            });
+            setSettings(defaultQuizSettings());
             setParticipants([]);
             setCounts({});
             setRound(0);
