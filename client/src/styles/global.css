@@ -2527,3 +2527,14 @@ html:has(.landing-shell) {
 .manual-question-card-body{padding:13px 11px;gap:17px}.manual-question-fields{grid-template-columns:minmax(0,1fr)}.manual-question-options{grid-template-columns:minmax(0,1fr)}.manual-options-heading span{font-size:9px}
 .manual-builder-footer{padding:10px 12px}.manual-builder-footer-inner{gap:8px}.manual-builder-footer-inner>div{min-width:0}.manual-builder-footer-inner .btn{min-height:40px;padding:0 12px;font-size:10px}
 }
+
+/* Participant screens are viewport-level layouts, not centered content shells. */
+.app-shell.ready-lobby-screen,
+.app-shell.participant-live-screen,
+.app-shell.participant-finished-screen {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box;
+}
