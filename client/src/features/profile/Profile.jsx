@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getProfile, updateProfile } from "../../services/auth";
+import { Button, FormField, Input, Textarea } from "../../shared/ui";
 
 
 export default function Profile({ session, onBack, onProfileUpdated }) {
@@ -40,21 +41,19 @@ export default function Profile({ session, onBack, onProfileUpdated }) {
         <h1>Your profile.</h1>
         <p className="account-description">Set how you appear in CloudClash rooms. Your game name will be filled in automatically whenever you join a quiz.</p>
         <form className="account-form" onSubmit={submit}>
-          <div className="field-group">
-            <label className="field-label" htmlFor="profile-game-name">Game name</label>
-            <input id="profile-game-name" className="input-control" value={gameName} onChange={(e) => setGameName(e.target.value)} maxLength={40} placeholder="e.g. Abhi" />
+          <FormField id="profile-game-name" label="Game name">
+            <Input id="profile-game-name" value={gameName} onChange={(e) => setGameName(e.target.value)} maxLength={40} placeholder="e.g. Abhi" />
             <span className="profile-hint">This name appears on room participant lists and leaderboards. Leave blank if you prefer entering it each time.</span>
-          </div>
-          <div className="field-group">
-            <label className="field-label" htmlFor="profile-bio">Bio</label>
-            <textarea id="profile-bio" className="textarea-control" rows={4} value={bio} onChange={(e) => setBio(e.target.value)} maxLength={240} placeholder="A little about you..." />
+          </FormField>
+          <FormField id="profile-bio" label="Bio">
+            <Textarea id="profile-bio" rows={4} value={bio} onChange={(e) => setBio(e.target.value)} maxLength={240} placeholder="A little about you..." />
             <span className="profile-counter">{bio.length}/240</span>
-          </div>
+          </FormField>
           {error && <div className="error-banner">{error}</div>}
           {notice && <div className="success-banner">{notice}</div>}
-          <button className="btn btn-primary btn-full" type="submit" disabled={busy || gameName.trim().length > 40}>
+          <Button variant="primary" full type="submit" disabled={busy || gameName.trim().length > 40}>
             {busy ? "Saving..." : "Save profile"}
-          </button>
+          </Button>
         </form>
         <p className="account-footnote">Signed in as {session?.user?.email}</p>
       </section>
