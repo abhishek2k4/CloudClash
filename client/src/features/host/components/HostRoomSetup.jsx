@@ -34,14 +34,12 @@ return (
           <p>Set up the room first. You can configure quiz rules from the host dashboard after creating it.</p>
         </header>
         <section className="host-flow-card host-room-form">
-          <div className="field-group">
-            <label className="field-label" htmlFor="room-name-input">Room Title</label>
+          <FormField id="room-name-input" label="Room Title">
             <Input id="room-name-input" className="input-control" autoFocus maxLength={60}
               placeholder="e.g. CLOUD CLASH FINALS" value={roomName}
               onChange={(e) => setRoomName(e.target.value)} />
-          </div>
-          <div className="field-group">
-            <label className="field-label" htmlFor="round-count-input">Number of Rounds</label>
+          </FormField>
+          <FormField id="round-count-input" label="Number of Rounds">
             <Select id="round-count-input" className="select-control" value={rounds}
               onChange={(e) => {
                 const next = Number(e.target.value);
@@ -59,18 +57,19 @@ return (
               }}>
               {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n} rounds</option>)}
             </Select>
-          </div>
+          </FormField>
           <p className="muted" style={{ fontSize: "0.82rem" }}>Round timers, scoring, speed bonuses and optional elimination can be adjusted later from the host dashboard.</p>
           {error && <div className="error-banner">{error}</div>}
-          <button
+          <Button
             type="button"
-            className="btn btn-primary btn-full"
+            variant="primary"
+            full
             style={{ marginTop: 18 }}
             disabled={!connected || !roomName.trim()}
             onClick={create}
           >
             Create Room & Continue →
-          </button>
+          </Button>
         </section>
 
         <HostArchives
