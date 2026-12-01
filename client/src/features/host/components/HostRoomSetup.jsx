@@ -1,4 +1,5 @@
 import HostArchives from "./HostArchives";
+import { Button, Input, Select } from "../../../shared/ui";
 
 export default function HostRoomSetup({
   requestHome,
@@ -35,13 +36,13 @@ return (
         <section className="host-flow-card host-room-form">
           <div className="field-group">
             <label className="field-label" htmlFor="room-name-input">Room Title</label>
-            <input id="room-name-input" className="input-control" autoFocus maxLength={60}
+            <Input id="room-name-input" className="input-control" autoFocus maxLength={60}
               placeholder="e.g. CLOUD CLASH FINALS" value={roomName}
               onChange={(e) => setRoomName(e.target.value)} />
           </div>
           <div className="field-group">
             <label className="field-label" htmlFor="round-count-input">Number of Rounds</label>
-            <select id="round-count-input" className="select-control" value={rounds}
+            <Select id="round-count-input" className="select-control" value={rounds}
               onChange={(e) => {
                 const next = Number(e.target.value);
                 setRounds(next);
@@ -57,7 +58,7 @@ return (
                 });
               }}>
               {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n} rounds</option>)}
-            </select>
+            </Select>
           </div>
           <p className="muted" style={{ fontSize: "0.82rem" }}>Round timers, scoring, speed bonuses and optional elimination can be adjusted later from the host dashboard.</p>
           {error && <div className="error-banner">{error}</div>}
