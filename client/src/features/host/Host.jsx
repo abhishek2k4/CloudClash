@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { socket } from "../../services/socket";
 import { getSession } from "../../services/auth";
-import getInitials from "../../shared/utils/getInitials";
 import HostRoomSetup from "./components/HostRoomSetup";
 import HostMethodSelection from "./components/HostMethodSelection";
 import HostCsvUpload from "./components/HostCsvUpload";
