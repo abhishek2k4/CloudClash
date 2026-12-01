@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { signIn, signUp } from "../../services/auth";
+import { Button, Input } from "../../shared/ui";
 
 
 export default function Account({ onAuthenticated, onBack, initialMode = "login" }) {
@@ -53,15 +54,15 @@ export default function Account({ onAuthenticated, onBack, initialMode = "login"
           <form className="account-form" onSubmit={submit}>
             <div className="field-group">
               <label className="field-label" htmlFor="account-email">EMAIL ADDRESS</label>
-              <input id="account-email" className="input-control" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
+              <Input id="account-email" className="input-control" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
             </div>
             <div className="field-group">
               <label className="field-label" htmlFor="account-password">PASSWORD</label>
-              <input id="account-password" className="input-control" type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} minLength={6} required value={password} onChange={(e) => setPassword(e.target.value)} placeholder={mode === "signup" ? "At least 6 characters" : "Enter your password"} />
+              <Input id="account-password" className="input-control" type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} minLength={6} required value={password} onChange={(e) => setPassword(e.target.value)} placeholder={mode === "signup" ? "At least 6 characters" : "Enter your password"} />
             </div>
             {error && <div className="error-banner">{error}</div>}
             {notice && <div className="success-banner">{notice}</div>}
-            <button className="btn btn-primary btn-full account-submit" type="submit" disabled={busy}>
+            <Button variant="primary" full className="account-submit" type="submit" disabled={busy}>
               {busy ? "Please wait..." : mode === "signup" ? "Create account" : "Sign in"}
             </button>
           </form>
