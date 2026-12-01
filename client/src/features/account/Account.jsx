@@ -64,7 +64,7 @@ export default function Account({ onAuthenticated, onBack, initialMode = "login"
             {notice && <div className="success-banner">{notice}</div>}
             <Button variant="primary" full className="account-submit" type="submit" disabled={busy}>
               {busy ? "Please wait..." : mode === "signup" ? "Create account" : "Sign in"}
-            </button>
+            </Button>
           </form>
           <p className="account-switch">
             {mode === "signup" ? "Already have an account?" : "New to CloudClash?"}{" "}
