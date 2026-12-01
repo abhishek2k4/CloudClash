@@ -2,7 +2,7 @@ export default function ParticipantQuestionView({ question, timerState, progress
   return (
         <section className="participant-live-content">
           <h1 className="participant-live-title">Stay <span>Sharp.</span></h1>
-          <div className="arena-card participant-question-card">
+          <div className="participant-question-card">
           <div className="timer-track">
             <div className={`timer-fill ${timerState}`} style={{ width: `${progressPct}%` }} />
           </div>

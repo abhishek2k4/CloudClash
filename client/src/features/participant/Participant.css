@@ -232,12 +232,13 @@
 }
 .participant-live-title span { color: var(--live-orange); }
 .participant-question-card {
+  position: relative;
   padding: 18px 20px 20px;
   border: 1.5px solid var(--cc-neutral-dark);
   border-radius: 12px;
   background: var(--cc-surface);
   box-shadow: 8px 8px 0 var(--live-yellow);
-  color: var(--cc-neutral-dark);
+  color: var(--cc-ink);
 }
 .participant-question-card .timer-track { display: none; }
 .participant-question-card .question-hud {
@@ -304,6 +305,13 @@
   font-size: 13px;
   font-weight: 650;
 }
+
+.participant-question-card .option-tile:hover:not(:disabled):not(.selected):not(.correct-answer):not(.incorrect-answer) {
+  border-color: var(--cc-border-selected);
+  background: var(--cc-paper-warm);
+  transform: translateY(-1px);
+}
+
 .participant-question-card .option-tile.selected {
   border-color: var(--cc-orange-selected);
   background: var(--cc-option-selected);
@@ -986,12 +994,12 @@
   min-width: 0;
   min-height: 52px;
   height: auto;
-  align-items: flex-start;
+  align-items: center;
   white-space: normal;
 }
 
 .participant-question-card .option-key {
-  margin-top: 1px;
+  margin-top: 0;
 }
 
 .participant-question-card .option-text {
@@ -1005,7 +1013,7 @@
 
 .participant-question-card .option-feedback {
   flex: 0 0 auto;
-  align-self: flex-start;
+  align-self: center;
 }
 
 @media (max-width: 620px) {
@@ -1017,29 +1025,4 @@
     min-height: 48px;
     padding: 10px 11px;
   }
-}
-
-
-/* Participant live card: keep the question surface on the light event palette. */
-.participant-live-screen .participant-question-card {
-  background: var(--cc-surface) !important;
-  color: var(--cc-ink);
-}
-
-/* Vertically center option content, including wrapped answer text. */
-.participant-live-screen .participant-question-card .option-tile {
-  align-items: center;
-}
-
-.participant-live-screen .participant-question-card .option-key {
-  margin-top: 0;
-  align-self: center;
-}
-
-.participant-live-screen .participant-question-card .option-text {
-  align-self: center;
-}
-
-.participant-live-screen .participant-question-card .option-feedback {
-  align-self: center;
 }
