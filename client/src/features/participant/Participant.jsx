@@ -88,11 +88,11 @@ export default function Participant({
   }, [autoJoin, onJoinFailure]);
 
   useParticipantSocket({
-    participantRef, apply, autoJoin, onJoinFailure,
+    participantRef, serverClockOffsetRef, apply, autoJoin, onJoinFailure,
     setParticipants, setStatus, setLeaderboard, setResult, setRound,
     setQuestion, setSelected, setSubmitted, setPendingResult, setSeconds,
     setTotalSeconds, setEliminated, setPersonalReport,
-    setPersonalRoundReport, setResultsRevealed, setError
+    setPersonalRoundReport, setResultsRevealed, setParticipant, setError
   });
 
   useParticipantClock({ question, status, pendingResult, serverClockOffsetRef, setSeconds, setResult, setPendingResult });
