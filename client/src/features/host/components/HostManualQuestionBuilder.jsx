@@ -1,3 +1,5 @@
+import { Button, Select, Textarea } from "../../../shared/ui";
+
 export default function HostManualQuestionBuilder({ roomName, questions, setQuestions, updateQuestion, rounds, settings, error, onBack, saveManual, blankQuestion }) {
   return (
       <main className="app-shell">
@@ -27,9 +29,9 @@ export default function HostManualQuestionBuilder({ roomName, questions, setQues
             Select All
           </label>
           <div className="button-group">
-            <button
+            <Button
               type="button"
-              className="btn btn-secondary btn-sm"
+              variant="secondary" size="sm"
               disabled={!questions.some((q) => q.selected)}
               onClick={() =>
                 setQuestions((qs) => [
@@ -41,15 +43,15 @@ export default function HostManualQuestionBuilder({ roomName, questions, setQues
               }
             >
               Duplicate Selected
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
-              className="btn btn-danger btn-sm"
+              variant="danger" size="sm"
               disabled={!questions.some((q) => q.selected)}
               onClick={() => setQuestions((qs) => qs.filter((q) => !q.selected))}
             >
               Delete Selected
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -69,9 +71,9 @@ export default function HostManualQuestionBuilder({ roomName, questions, setQues
               <span className="builder-badge">{settings.marks[q.round] || 5} pts</span>
               <div style={{ flex: 1 }} />
               <div className="button-group">
-                <button
+                <Button
                   type="button"
-                  className="btn btn-secondary btn-sm"
+                  variant="secondary" size="sm"
                   disabled={i === 0}
                   onClick={() =>
                     setQuestions((qs) => {
@@ -82,14 +84,14 @@ export default function HostManualQuestionBuilder({ roomName, questions, setQues
                   }
                 >
                   Up
-                </button>
-                <button
+                </Button>
+                <Button
                   type="button"
-                  className="btn btn-danger btn-sm"
+                  variant="danger" size="sm"
                   onClick={() => setQuestions((qs) => qs.filter((_, j) => j !== i))}
                 >
                   Remove
-                </button>
+                </Button>
               </div>
             </div>
 
@@ -97,9 +99,9 @@ export default function HostManualQuestionBuilder({ roomName, questions, setQues
               <div className="builder-row-grid">
                 <div className="field-group">
                   <label className="field-label">Question Prompt</label>
-                  <textarea
+                  <Textarea
                     rows="2"
-                    className="textarea-control"
+                    
                     placeholder="Enter question text..."
                     value={q.text}
                     onChange={(e) => updateQuestion(i, { text: e.target.value })}
@@ -107,8 +109,8 @@ export default function HostManualQuestionBuilder({ roomName, questions, setQues
                 </div>
                 <div className="field-group">
                   <label className="field-label">Assign Round</label>
-                  <select
-                    className="select-control"
+                  <Select
+                    
                     value={q.round}
                     onChange={(e) => updateQuestion(i, { round: Number(e.target.value) })}
                   >
@@ -117,7 +119,7 @@ export default function HostManualQuestionBuilder({ roomName, questions, setQues
                         Round {n}
                       </option>
                     ))}
-                  </select>
+                  </Select>
                 </div>
               </div>
 
@@ -152,9 +154,9 @@ export default function HostManualQuestionBuilder({ roomName, questions, setQues
 
               <div className="field-group">
                 <label className="field-label">Explanation (Optional)</label>
-                <textarea
+                <Textarea
                   rows="2"
-                  className="textarea-control"
+                  
                   placeholder="Clarify why the selected option is correct..."
                   value={q.explanation}
                   onChange={(e) => updateQuestion(i, { explanation: e.target.value })}
@@ -179,9 +181,9 @@ export default function HostManualQuestionBuilder({ roomName, questions, setQues
             <span className="mono muted">
               {questions.length} QUESTIONS · {rounds} ROUNDS
             </span>
-            <button
+            <Button
               type="button"
-              className="btn btn-primary"
+              variant="primary"
               disabled={
                 !questions.length ||
                 questions.some((q) => !q.text.trim() || q.options.some((o) => !o.trim()))
@@ -189,7 +191,7 @@ export default function HostManualQuestionBuilder({ roomName, questions, setQues
               onClick={saveManual}
             >
               Save Questions & Continue →
-            </button>
+            </Button>
           </div>
         </div>
       </main>

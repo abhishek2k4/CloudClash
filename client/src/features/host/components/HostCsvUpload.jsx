@@ -1,3 +1,5 @@
+import { Button } from "../../../shared/ui";
+
 export default function HostCsvUpload({ rounds, settings, counts, roundUploads, roundFilenames, error, requestHome, onBack, downloadRoundTemplate, uploadRound, discardRoundUpload, onContinue }) {
   return (
       <main className="host-csv-screen">
@@ -23,13 +25,13 @@ export default function HostCsvUpload({ rounds, settings, counts, roundUploads, 
             </div>
             <span className="status-chip">All rounds</span>
           </div>
-          <button
+          <Button
             type="button"
-            className="btn btn-secondary btn-full"
+            variant="secondary" full
             onClick={downloadRoundTemplate}
           >
             Download CSV Template
-          </button>
+          </Button>
           <p className="muted" style={{ marginTop: 12, fontSize: "0.8rem" }}>
             Columns: question, option_a, option_b, option_c, option_d, correct_option, explanation
           </p>
@@ -61,15 +63,15 @@ export default function HostCsvUpload({ rounds, settings, counts, roundUploads, 
               </label>
 
               {counts[n] > 0 && (
-                <button
+                <Button
                   type="button"
-                  className="btn btn-danger btn-full"
+                  variant="danger" full
                   style={{ marginTop: 10 }}
                   disabled={roundUploads[n] === "Discarding..."}
                   onClick={() => discardRoundUpload(n)}
                 >
                   {roundUploads[n] === "Discarding..." ? "Discarding..." : "Discard uploaded questions"}
-                </button>
+                </Button>
               )}
 
               {roundFilenames[n] && counts[n] > 0 && (
@@ -90,14 +92,14 @@ export default function HostCsvUpload({ rounds, settings, counts, roundUploads, 
             <span className="mono muted">
               {Array.from({ length: rounds }, (_, i) => i + 1).filter((n) => (counts[n] || 0) > 0).length}/{rounds} ROUNDS READY
             </span>
-            <button
+            <Button
               type="button"
-              className="btn btn-primary"
+              variant="primary"
               disabled={Array.from({ length: rounds }, (_, i) => i + 1).some((n) => (counts[n] || 0) < 1)}
               onClick={onContinue}
             >
               Continue to Host Dashboard →
-            </button>
+            </Button>
           </div>
         </div>
         </div>

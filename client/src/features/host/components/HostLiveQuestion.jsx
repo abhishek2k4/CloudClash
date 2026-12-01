@@ -1,3 +1,5 @@
+import { Button } from "../../../shared/ui";
+
 export default function HostLiveQuestion({ status, round, question, settings, seconds, timerState, progressPct, action }) {
   return (
         <section className="arena-card host-live-panel">
@@ -43,31 +45,31 @@ export default function HostLiveQuestion({ status, round, question, settings, se
             </span>
             <div className="button-group">
               {status === "running" ? (
-                <button
+                <Button
                   type="button"
-                  className="btn btn-warning"
+                  variant="warning"
                   onClick={() => action("pause_quiz")}
                 >
                   Pause Quiz
-                </button>
+                </Button>
               ) : (
-                <button
+                <Button
                   type="button"
-                  className="btn btn-primary"
+                  variant="primary"
                   onClick={() => action("resume_quiz")}
                 >
                   Resume Quiz
-                </button>
+                </Button>
               )}
-              <button
+              <Button
                 type="button"
-                className="btn btn-danger"
+                variant="danger"
                 onClick={() => {
                   if (window.confirm("End this quiz for everyone?")) action("end_quiz");
                 }}
               >
                 End Quiz
-              </button>
+              </Button>
             </div>
           </div>
         </section>

@@ -1,3 +1,5 @@
+import { Button } from "../../../shared/ui";
+
 export default function HostRoundBreak({ round, settings, roundElimination, eliminationsConfirmed, rounds, action }) {
   return (
         <section className="surface-card host-round-break-card">
@@ -21,20 +23,20 @@ export default function HostRoundBreak({ round, settings, roundElimination, elim
                   </div>
                 ))}
               </div>
-              <button type="button" className="btn btn-danger btn-full" style={{ marginTop: 12 }} onClick={() => action("confirm_eliminations")}>
+              <Button type="button" variant="danger" full style={{ marginTop: 12 }} onClick={() => action("confirm_eliminations")}>
                 Confirm Elimination ({roundElimination.eliminatedCandidates.length})
-              </button>
+              </Button>
             </div>
           )}
           {roundElimination?.eliminatedCandidates?.length > 0 && eliminationsConfirmed && (
             <p className="success-banner">Eliminations confirmed. {roundElimination.advancingCount} participants advance.</p>
           )}
-          <button type="button" className="btn btn-primary btn-full" disabled={!eliminationsConfirmed} onClick={() => action("start_next_round")}>
+          <Button type="button" variant="primary" full disabled={!eliminationsConfirmed} onClick={() => action("start_next_round")}>
             {round < rounds ? `Start Round ${String(round + 1).padStart(2, "0")} →` : "Finish Quiz & Reveal Podium →"}
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
-            className="btn btn-danger btn-full"
+            variant="danger" full
             style={{ marginTop: 10 }}
             onClick={() => {
               if (window.confirm("End the quiz now? The current standings will be finalized and participants will move to the results screen.")) {
@@ -43,7 +45,7 @@ export default function HostRoundBreak({ round, settings, roundElimination, elim
             }}
           >
             End Quiz Early
-          </button>
+          </Button>
         </section>
   );
 }

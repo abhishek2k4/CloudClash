@@ -1,3 +1,5 @@
+import { Button } from "../../../shared/ui";
+
 import getInitials from "../../../shared/utils/getInitials";
 
 export default function HostLobby({ rounds, settings, counts, participants, roomCode, setStage, action, onHome }) {
@@ -26,14 +28,14 @@ export default function HostLobby({ rounds, settings, counts, participants, room
               ))}
             </div>
 
-            <button type="button" className="btn btn-secondary btn-full" style={{ marginTop: 16 }}
+            <Button type="button" variant="secondary" full style={{ marginTop: 16 }}
               onClick={() => setStage("advanced")}>
               Configure Quiz Settings
-            </button>
-            <button type="button" className="btn btn-secondary btn-full" style={{ marginTop: 10 }}
+            </Button>
+            <Button type="button" variant="secondary" full style={{ marginTop: 10 }}
               onClick={() => setStage("method")}>
               Edit Question Bank
-            </button>
+            </Button>
           </section>
 
           <section className="surface-card host-control-panel host-player-lobby">
@@ -71,9 +73,9 @@ export default function HostLobby({ rounds, settings, counts, participants, room
               </div>
             )}
 
-            <button
+            <Button
               type="button"
-              className="btn btn-primary btn-full"
+              variant="primary" full
               style={{ marginTop: 16 }}
               disabled={
                 !participants.length ||
@@ -82,14 +84,14 @@ export default function HostLobby({ rounds, settings, counts, participants, room
               onClick={() => action("start_quiz")}
             >
               Start Live Match →
-            </button>
-            <button type="button" className="btn btn-danger btn-full" style={{ marginTop: 10 }}
+            </Button>
+            <Button type="button" variant="danger" full style={{ marginTop: 10 }}
               onClick={() => {
                 if (!window.confirm("Cancel this quiz room? All connected participants will be removed and the room code will stop working.")) return;
                 action("cancel_quiz", undefined, () => onHome());
               }}>
               Exit & Cancel Quiz
-            </button>
+            </Button>
           </section>
         </div>
   );
