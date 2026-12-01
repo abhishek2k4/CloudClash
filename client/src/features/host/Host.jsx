@@ -13,6 +13,7 @@ import HostLobby from "./components/HostLobby";
 import HostFinishedActions from "./components/HostFinishedActions";
 import useHostSocket from "./hooks/useHostSocket";
 import useHostArchives from "./hooks/useHostArchives";
+import useHostTimer from "./hooks/useHostTimer";
 
 
 const blankQuestion = (round = 1) => ({
@@ -45,7 +46,6 @@ export default function Host({ onHome, onActivityChange }) {
   const [counts, setCounts] = useState({});
   const [round, setRound] = useState(0);
   const [question, setQuestion] = useState(null);
-  const [seconds, setSeconds] = useState(0);
   const [leaderboard, setLeaderboard] = useState([]);
   const [resultsRevealed, setResultsRevealed] = useState(false);
   const [leaderboardView, setLeaderboardView] = useState("overall");
@@ -119,6 +119,7 @@ export default function Host({ onHome, onActivityChange }) {
   }, []);
 
   const { archives, archivesLoading, archivesError, setArchivesError, setArchivesVersion } = useHostArchives(authenticated);
+  const { seconds, setSeconds } = useHostTimer(question, status);
 
   const connected = useHostSocket({
     apply,
@@ -161,14 +162,6 @@ export default function Host({ onHome, onActivityChange }) {
     }
     onHome();
   };
-
-  useEffect(() => {
-    if (!question || status !== "running") return;
-    const tick = () => setSeconds(Math.max(0, Math.ceil((question.endsAt - Date.now()) / 1000)));
-    tick();
-    const t = setInterval(tick, 200);
-    return () => clearInterval(t);
-  }, [question, status]);
 
   const action = (event, payload, done, failed) => {
     setError("");
