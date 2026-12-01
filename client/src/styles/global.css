@@ -4456,13 +4456,11 @@ html:has(.landing-shell) {
   .host-config-elimination { padding: 14px 12px; gap: 10px; }
   .host-config-elimination small { max-width: 230px; font-size: 10px; }
   .host-config-elimination i { flex-basis: 44px; width: 44px; }
-  .host-config-elimination input:checked + i::after { transform: translateX(17px); }
   .host-config-advance { flex-wrap: wrap; }
   .host-config-status, .host-config-state { padding: 6px 8px; font-size: 7px; }
 }
 @media (max-width: 380px) {
   .host-config-status { display: none; }
-  .host-config-metrics article strong { font-size: 15px; }
   .host-config-preview-title h2 { font-size: 20px; }
 }
 
@@ -4788,9 +4786,6 @@ body:has(.host-config-screen),
     margin-top: 7px;
     font-size: 10px;
     line-height: 1.4;
-  }
-  .host-config-preview {
-    position: static;
   }
   .host-config-preview-title {
     margin-bottom: 10px;
