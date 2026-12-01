@@ -41,7 +41,7 @@ export default function HostLobby({ rounds, settings, counts, participants, room
           <section className="surface-card host-control-panel host-player-lobby">
             <div className="section-header">
               <div>
-                <p className="eyebrow" style={{ marginBottom: 2 }}>WAITING LOBBY</p>
+                <p className="eyebrow host-lobby-eyebrow">WAITING LOBBY</p>
                 <h2>Connected Players</h2>
               </div>
               <span className="status-chip">{participants.length} Joined</span>
