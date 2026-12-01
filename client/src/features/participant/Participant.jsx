@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import "./Participant.css";
 import { socket } from "../../services/socket";
 import { getSession } from "../../services/auth";
-import getInitials from "../../shared/utils/getInitials";
 import ParticipantPausedScreen from "./components/ParticipantPausedScreen";
 import ParticipantRoundBreakScreen from "./components/ParticipantRoundBreakScreen";
 import ParticipantQuestionView from "./components/ParticipantQuestionView";
@@ -11,6 +10,7 @@ import ParticipantCancelledScreen from "./components/ParticipantCancelledScreen"
 import ParticipantFinalReport from "./components/ParticipantFinalReport";
 import ParticipantScoreboard from "./components/ParticipantScoreboard";
 import ParticipantWaitingLobby from "./components/ParticipantWaitingLobby";
+import useParticipantClock from "./hooks/useParticipantClock";
 
 
 
@@ -216,28 +216,6 @@ export default function Participant({
       socket.auth = {};
     };
   }, [apply, autoJoin, onJoinFailure]);
-
-  useEffect(() => {
-    if (!question || status !== "running") return;
-    const tick = () =>
-      setSeconds(Math.max(0, Math.ceil((question.endsAt - (Date.now() + serverClockOffsetRef.current)) / 1000)));
-    tick();
-    const t = setInterval(tick, 200);
-    return () => clearInterval(t);
-  }, [question, status]);
-
-  useEffect(() => {
-    if (!pendingResult || !question || status !== "running") return;
-    const revealWhenDeadlinePasses = () => {
-      if (Date.now() + serverClockOffsetRef.current >= question.endsAt) {
-        setResult(pendingResult);
-        setPendingResult(null);
-      }
-    };
-    revealWhenDeadlinePasses();
-    const timer = setInterval(revealWhenDeadlinePasses, 50);
-    return () => clearInterval(timer);
-  }, [pendingResult, question, status]);
 
   const join = useCallback((e) => {
     e?.preventDefault();
