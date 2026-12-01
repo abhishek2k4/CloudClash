@@ -2528,7 +2528,8 @@ html:has(.landing-shell) {
 .manual-builder-footer{padding:10px 12px}.manual-builder-footer-inner{gap:8px}.manual-builder-footer-inner>div{min-width:0}.manual-builder-footer-inner .btn{min-height:40px;padding:0 12px;font-size:10px}
 }
 
-/* Participant screens are viewport-level layouts, not centered content shells. */
+/* Participant screens are viewport-level layouts, not centered content shells.
+   Keep full-bleed sizing and the top-inset reset together to avoid duplicate overrides. */
 .app-shell.ready-lobby-screen,
 .app-shell.participant-live-screen,
 .app-shell.participant-finished-screen {
@@ -2538,12 +2539,5 @@ html:has(.landing-shell) {
   margin-right: 0 !important;
   box-sizing: border-box;
   padding-inline: clamp(18px, 3vw, 48px);
-}
-
-
-/* Participant full-bleed shells should not inherit the generic app-shell top inset. */
-.app-shell.ready-lobby-screen,
-.app-shell.participant-live-screen,
-.app-shell.participant-finished-screen {
   padding-top: 0 !important;
 }
