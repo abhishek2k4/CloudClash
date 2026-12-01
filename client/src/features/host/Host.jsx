@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
 import "./Host.css";
-import { socket } from "../../services/socket";
 import HostRoomSetup from "./components/HostRoomSetup";
 import HostMethodSelection from "./components/HostMethodSelection";
 import HostCsvUpload from "./components/HostCsvUpload";
@@ -14,6 +13,7 @@ import HostFinishedActions from "./components/HostFinishedActions";
 import useHostSocket from "./hooks/useHostSocket";
 import useHostArchives from "./hooks/useHostArchives";
 import useHostTimer from "./hooks/useHostTimer";
+import useHostAction from "./hooks/useHostAction";
 
 
 const blankQuestion = (round = 1) => ({
@@ -163,17 +163,7 @@ export default function Host({ onHome, onActivityChange }) {
     onHome();
   };
 
-  const action = (event, payload, done, failed) => {
-    setError("");
-    const callback = (r) => {
-      if (!r?.success) {
-        setError(r?.message || "Action failed.");
-        failed?.(r);
-      } else done?.(r);
-    };
-    if (payload === undefined) socket.emit(event, callback);
-    else socket.emit(event, payload, callback);
-  };
+  const action = useHostAction(setError);
 
   const addRound = () => {
     if (rounds >= 10) return;
