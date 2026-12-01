@@ -2436,3 +2436,17 @@ html:has(.landing-shell) {
 }
 
 
+
+
+/* Shared form field helper text */
+.field-hint {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.field-error {
+  color: #fca5a5;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
