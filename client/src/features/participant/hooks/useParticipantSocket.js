@@ -3,11 +3,11 @@ import { socket } from "../../../services/socket";
 import { getSession } from "../../../services/auth";
 
 export default function useParticipantSocket({
-  participantRef, apply, autoJoin, onJoinFailure,
+  participantRef, serverClockOffsetRef, apply, autoJoin, onJoinFailure,
   setParticipants, setStatus, setLeaderboard, setResult, setRound,
   setQuestion, setSelected, setSubmitted, setPendingResult, setSeconds,
   setTotalSeconds, setEliminated, setPersonalReport,
-  setPersonalRoundReport, setResultsRevealed, setError
+  setPersonalRoundReport, setResultsRevealed, setParticipant, setError
 }) {
   useEffect(() => {
     socket.auth = (callback) => {
@@ -138,5 +138,5 @@ export default function useParticipantSocket({
       socket.disconnect();
       socket.auth = {};
     };
-  }, [apply, autoJoin, onJoinFailure, participantRef, setParticipants, setStatus, setLeaderboard, setResult, setRound, setQuestion, setSelected, setSubmitted, setPendingResult, setSeconds, setTotalSeconds, setEliminated, setPersonalReport, setPersonalRoundReport, setResultsRevealed, setError]);
+  }, [apply, autoJoin, onJoinFailure, participantRef, serverClockOffsetRef, setParticipants, setStatus, setLeaderboard, setResult, setRound, setQuestion, setSelected, setSubmitted, setPendingResult, setSeconds, setTotalSeconds, setEliminated, setPersonalReport, setPersonalRoundReport, setResultsRevealed, setParticipant, setError]);
 }
