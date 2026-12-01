@@ -1026,3 +1026,13 @@
     padding: 10px 11px;
   }
 }
+
+
+/* Small participant status/report spacing belongs in the feature stylesheet. */
+.participant-telemetry-note {
+  margin-top: 6px;
+}
+
+.participant-round-report-note {
+  margin-top: 14px;
+}

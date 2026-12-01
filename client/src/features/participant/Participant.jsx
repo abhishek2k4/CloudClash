@@ -202,7 +202,7 @@ export default function Participant({
         <section className="surface-card">
           <p className="eyebrow">{eliminated ? "SPECTATOR MODE" : "TELEMETRY SYNC"}</p>
           <h2>{eliminated ? "You're watching the remaining rounds" : "Question Closed"}</h2>
-          <p className="muted" style={{ marginTop: 6 }}>
+          <p className="muted participant-telemetry-note">
             {eliminated ? "Your competition has ended. You can still follow the live match and standings." : "Stand by for the next prompt."}
           </p>
           {result?.correctOption !== undefined && (
