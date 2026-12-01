@@ -1,4 +1,5 @@
 import "./LandingPage.css";
+import { Button, Input } from "../../shared/ui";
 
 export default function LandingPage({
   authToast,
@@ -69,13 +70,13 @@ export default function LandingPage({
             </div>
             <div className="field-group">
               <label className="field-label" htmlFor="landing-code">Room code</label>
-              <input id="landing-code" className="input-control input-code" placeholder="ENTER CODE" maxLength={12} value={prefillJoin.code} onChange={(e) => setPrefillJoin((state) => ({ ...state, code: e.target.value.toUpperCase() }))} />
+              <Input id="landing-code" className="input-control input-code" placeholder="ENTER CODE" maxLength={12} value={prefillJoin.code} onChange={(e) => setPrefillJoin((state) => ({ ...state, code: e.target.value.toUpperCase() }))} />
             </div>
             <div className="field-group">
               <label className="field-label" htmlFor="landing-name">{profile.gameName ? "Saved game name" : "Display name"}</label>
-              <input id="landing-name" className="input-control" placeholder="Enter your name" maxLength={40} value={prefillJoin.name} onChange={(e) => setPrefillJoin((state) => ({ ...state, name: e.target.value }))} />
+              <Input id="landing-name" className="input-control" placeholder="Enter your name" maxLength={40} value={prefillJoin.name} onChange={(e) => setPrefillJoin((state) => ({ ...state, name: e.target.value }))} />
             </div>
-            <button type="submit" className="btn btn-primary btn-full">Enter the arena <span aria-hidden="true">→</span></button>
+            <Button type="submit" variant="primary" full>Enter the arena <span aria-hidden="true">→</span></Button>
             <p className="entry-footnote">Joining as a player? No account needed.</p>
           </form>
 
