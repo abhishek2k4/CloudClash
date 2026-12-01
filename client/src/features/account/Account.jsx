@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { signIn, signUp } from "../../services/auth";
-import { Button, Input } from "../../shared/ui";
+import { Button, FormField, Input } from "../../shared/ui";
 
 
 export default function Account({ onAuthenticated, onBack, initialMode = "login" }) {
@@ -52,14 +52,12 @@ export default function Account({ onAuthenticated, onBack, initialMode = "login"
               : "Sign in to host quizzes or use your account as a participant."}
           </p>
           <form className="account-form" onSubmit={submit}>
-            <div className="field-group">
-              <label className="field-label" htmlFor="account-email">EMAIL ADDRESS</label>
+            <FormField id="account-email" label="EMAIL ADDRESS">
               <Input id="account-email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
-            </div>
-            <div className="field-group">
-              <label className="field-label" htmlFor="account-password">PASSWORD</label>
+            </FormField>
+            <FormField id="account-password" label="PASSWORD">
               <Input id="account-password" type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} minLength={6} required value={password} onChange={(e) => setPassword(e.target.value)} placeholder={mode === "signup" ? "At least 6 characters" : "Enter your password"} />
-            </div>
+            </FormField>
             {error && <div className="error-banner">{error}</div>}
             {notice && <div className="success-banner">{notice}</div>}
             <Button variant="primary" full className="account-submit" type="submit" disabled={busy}>
