@@ -43,7 +43,5 @@ export default function HostLeaderboard({ status, resultsRevealed, leaderboard, 
             {!leaderboard.length && <p className="muted">No participant scores yet.</p>}
           </div>
         </section>
-      )}
-
   );
 }
