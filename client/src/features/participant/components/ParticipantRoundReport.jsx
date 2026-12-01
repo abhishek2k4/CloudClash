@@ -1,6 +1,6 @@
 export default function ParticipantRoundReport({ personalRoundReport, round, eliminated }) {
   return (
-        <section className="surface-card personal-report finished-personal-report">
+        <section className="participant-report-card personal-report finished-personal-report">
           <p className="eyebrow">ROUND {String(personalRoundReport?.round || round).padStart(2, "0")} COMPLETE</p>
           <h2>{eliminated ? "Your run is complete" : "Your round report"}</h2>
           {personalRoundReport?.report ? (

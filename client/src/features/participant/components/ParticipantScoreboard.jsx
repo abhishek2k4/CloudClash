@@ -2,7 +2,7 @@ import getInitials from "../../../shared/utils/getInitials";
 
 export default function ParticipantScoreboard({ status, leaderboard, participant }) {
   return (
-        <section className={`surface-card ${status === "finished" ? "finished-scoreboard-card" : ""}`}>
+        <section className={`participant-scoreboard-card ${status === "finished" ? "finished-scoreboard-card" : ""}`}>
           <p className="eyebrow">SCOREBOARD</p>
           <h2>{status === "finished" ? "Final Standings" : "Current Standings"}</h2>
 

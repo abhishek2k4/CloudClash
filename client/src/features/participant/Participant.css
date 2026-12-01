@@ -1036,3 +1036,37 @@
 .participant-round-report-note {
   margin-top: 14px;
 }
+
+
+/* Participant report components own their card surfaces; avoid generic legacy card styling. */
+.participant-scoreboard-card,
+.participant-report-card {
+  border: 1.5px solid var(--cc-ink);
+  border-radius: 12px;
+  background: var(--cc-surface);
+  color: var(--cc-ink);
+  box-shadow: 8px 8px 0 var(--cc-yellow-live);
+}
+
+.participant-scoreboard-card {
+  padding: 20px;
+}
+
+.participant-scoreboard-card > h2 {
+  margin: 0 0 12px;
+  color: var(--cc-ink);
+  font-size: 22px;
+  font-weight: 850;
+  letter-spacing: -.045em;
+}
+
+.participant-report-card {
+  padding: 20px;
+}
+
+@media (max-width: 620px) {
+  .participant-scoreboard-card,
+  .participant-report-card {
+    padding: 16px;
+  }
+}

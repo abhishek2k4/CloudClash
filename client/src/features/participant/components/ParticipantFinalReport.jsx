@@ -3,7 +3,7 @@ export default function ParticipantFinalReport({ personalReport, leaderboard, pa
   const stats = mine?.stats || {};
 
   return (
-          <section className="surface-card personal-report">
+          <section className="participant-report-card personal-report">
             <div className="personal-report-heading"><div><p className="eyebrow">YOUR FINAL PERFORMANCE</p><h2>Personal Report</h2></div><div className="personal-rank">#{String(mine?.rank || "—").padStart(2, "0")}<small>FINAL RANK</small></div></div>
             <div className="personal-report-score"><strong>{Number(mine?.score || 0).toFixed(2)}</strong><span>POINTS</span></div>
             <div className="personal-report-grid">
