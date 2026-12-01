@@ -12,6 +12,7 @@ import ParticipantTopbar from "./components/ParticipantTopbar";
 import ParticipantRoundReport from "./components/ParticipantRoundReport";
 import useParticipantClock from "./hooks/useParticipantClock";
 import useParticipantSocket from "./hooks/useParticipantSocket";
+import { socket } from "../../services/socket";
 
 
 
