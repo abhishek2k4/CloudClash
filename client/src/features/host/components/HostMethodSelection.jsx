@@ -1,4 +1,4 @@
-export default function HostMethodSelection({ roomName, roomCode, rounds, error, onBack, onChooseCsv, onChooseManual }) {
+export default function HostMethodSelection({ roomName, roomCode, rounds, error, requestHome, onBack, onChooseCsv, onChooseManual }) {
   return (
       <main className="host-method-screen">
         <div className="host-flow-topbar">
