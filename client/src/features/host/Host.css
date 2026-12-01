@@ -1575,3 +1575,26 @@ body:has(.host-config-screen),
   .host-config-preview { padding: 12px; }
 }
 
+
+
+/* Host surfaces must override the legacy dark secondary-button hover. */
+.host-control-screen .btn-secondary:hover:not(:disabled),
+.host-csv-screen .btn-secondary:hover:not(:disabled),
+.host-setup-screen .btn-secondary:hover:not(:disabled),
+.host-method-screen .btn-secondary:hover:not(:disabled),
+.host-initializing-screen .btn-secondary:hover:not(:disabled) {
+  border-color: var(--cc-border-strong) !important;
+  background: var(--cc-paper-warm) !important;
+  color: var(--cc-ink) !important;
+}
+
+/* CSV import footer: retain the light host palette instead of global dark footer. */
+.host-csv-screen .host-csv-sticky-footer.sticky-footer {
+  border-top-color: var(--cc-border-warm);
+  background: var(--cc-paper-warm) !important;
+  color: var(--cc-ink);
+}
+
+.host-csv-screen .host-csv-sticky-footer .sticky-footer-inner {
+  background: transparent !important;
+}
