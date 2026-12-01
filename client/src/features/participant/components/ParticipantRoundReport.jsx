@@ -20,6 +20,5 @@ export default function ParticipantRoundReport({ personalRoundReport, round, eli
           ) : <p className="muted">No answers were recorded for this round.</p>}
           <p className="muted" style={{marginTop:14}}>{eliminated ? "Your competition has ended. Your completed-round stats are saved." : "Stand by. The host will start the next round shortly."}</p>
         </section>
-      )}
   );
 }
