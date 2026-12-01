@@ -55,7 +55,7 @@ export default function Profile({ session, onBack, onProfileUpdated }) {
           {notice && <div className="success-banner">{notice}</div>}
           <Button variant="primary" full type="submit" disabled={busy || gameName.trim().length > 40}>
             {busy ? "Saving..." : "Save profile"}
-          </button>
+          </Button>
         </form>
         <p className="account-footnote">Signed in as {session?.user?.email}</p>
       </section>
