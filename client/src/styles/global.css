@@ -2537,4 +2537,5 @@ html:has(.landing-shell) {
   margin-left: 0 !important;
   margin-right: 0 !important;
   box-sizing: border-box;
+  padding-inline: clamp(18px, 3vw, 48px);
 }
