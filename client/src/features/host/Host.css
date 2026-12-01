@@ -1598,3 +1598,18 @@ body:has(.host-config-screen),
 .host-csv-screen .host-csv-sticky-footer .sticky-footer-inner {
   background: transparent !important;
 }
+
+
+/* Host lobby and round-break spacing extracted from component markup. */
+.host-lobby-eyebrow { margin-bottom: 2px; }
+.host-lobby-round-meta { font-size: 0.78rem; }
+.host-lobby-empty { padding: 18px 0; }
+.host-lobby-action-primary { margin-top: 16px; }
+.host-lobby-action-secondary { margin-top: 10px; }
+.host-round-break-description { margin: 6px 0 18px; }
+.host-elimination-review { margin: 14px 0; padding: 14px; }
+.host-elimination-review-title { margin-bottom: 6px; }
+.host-elimination-review-description { margin-bottom: 10px; }
+.host-elimination-confirm { margin-top: 12px; }
+.host-round-break-end { margin-top: 10px; }
+.host-live-status-note { font-size: 0.82rem; }

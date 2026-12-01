@@ -8,7 +8,7 @@ export default function HostLobby({ rounds, settings, counts, participants, room
           <section className="surface-card host-control-panel host-question-overview">
             <div className="section-header">
               <div>
-                <p className="eyebrow" style={{ marginBottom: 2 }}>QUESTION BANK</p>
+                <p className="eyebrow host-lobby-eyebrow">QUESTION BANK</p>
                 <h2>Round Overview</h2>
               </div>
               <span className="mono muted">{rounds} Rounds</span>
@@ -19,7 +19,7 @@ export default function HostLobby({ rounds, settings, counts, participants, room
                 <div className="standing-row" key={n}>
                   <div>
                     <strong>Round {String(n).padStart(2, "0")}</strong>
-                    <p className="muted" style={{ fontSize: "0.78rem" }}>
+                    <p className="muted host-lobby-round-meta">
                       {settings.roundSeconds[n] || 20}s timer · {settings.marks[n] || 5} pts/Q · {n < rounds && (settings.eliminationEnabled ? (settings.advanceCounts?.[n] ? `keep top ${settings.advanceCounts[n]}` : "everyone advances") : "elimination off")}
                     </p>
                   </div>
@@ -28,11 +28,11 @@ export default function HostLobby({ rounds, settings, counts, participants, room
               ))}
             </div>
 
-            <Button type="button" variant="secondary" full style={{ marginTop: 16 }}
+            <Button type="button" variant="secondary" full className="host-lobby-action-primary"
               onClick={() => setStage("advanced")}>
               Configure Quiz Settings
             </Button>
-            <Button type="button" variant="secondary" full style={{ marginTop: 10 }}
+            <Button type="button" variant="secondary" full className="host-lobby-action-secondary"
               onClick={() => setStage("method")}>
               Edit Question Bank
             </Button>
@@ -57,7 +57,7 @@ export default function HostLobby({ rounds, settings, counts, participants, room
                 ))}
               </div>
             ) : (
-              <p className="muted" style={{ padding: "18px 0" }}>
+              <p className="muted host-lobby-empty">
                 Share code <strong className="mono">{roomCode}</strong> with players to populate the lobby.
               </p>
             )}
@@ -76,7 +76,7 @@ export default function HostLobby({ rounds, settings, counts, participants, room
             <Button
               type="button"
               variant="primary" full
-              style={{ marginTop: 16 }}
+              className="host-lobby-action-primary"
               disabled={
                 !participants.length ||
                 Array.from({ length: rounds }, (_, i) => i + 1).some((n) => !counts[n])
@@ -85,7 +85,7 @@ export default function HostLobby({ rounds, settings, counts, participants, room
             >
               Start Live Match →
             </Button>
-            <Button type="button" variant="danger" full style={{ marginTop: 10 }}
+            <Button type="button" variant="danger" full className="host-lobby-action-secondary"
               onClick={() => {
                 if (!window.confirm("Cancel this quiz room? All connected participants will be removed and the room code will stop working.")) return;
                 action("cancel_quiz", undefined, () => onHome());

@@ -38,7 +38,7 @@ export default function HostLiveQuestion({ status, round, question, settings, se
           )}
 
           <div className="host-controls-bar">
-            <span className="muted" style={{ fontSize: "0.82rem" }}>
+            <span className="muted host-live-status-note">
               {status === "paused"
                 ? "Player timers are frozen."
                 : "Advances automatically when timer reaches 0s."}

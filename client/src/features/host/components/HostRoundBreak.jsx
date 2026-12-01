@@ -5,16 +5,16 @@ export default function HostRoundBreak({ round, settings, roundElimination, elim
         <section className="surface-card host-round-break-card">
           <p className="eyebrow">ROUND {String(round).padStart(2, "0")} COMPLETE</p>
           <h2>Interim Standings Locked</h2>
-          <p className="muted" style={{ margin: "6px 0 18px" }}>
+          <p className="muted host-round-break-description">
             {settings.eliminationEnabled
               ? "Review the current rankings below before advancing the room."
               : "Elimination is disabled. All participants will advance to the next round."}
           </p>
           {roundElimination?.eliminatedCandidates?.length > 0 && !eliminationsConfirmed && (
-            <div className="surface-card" style={{ margin: "14px 0", padding: 14 }}>
+            <div className="surface-card host-elimination-review">
               <p className="eyebrow">ELIMINATION REVIEW</p>
-              <h3 style={{ marginBottom: 6 }}>Keep top {roundElimination.keepCount}</h3>
-              <p className="muted" style={{ marginBottom: 10 }}>{roundElimination.advancingCount} participants will advance. Review the players below before confirming.</p>
+              <h3 className="host-elimination-review-title">Keep top {roundElimination.keepCount}</h3>
+              <p className="muted host-elimination-review-description">{roundElimination.advancingCount} participants will advance. Review the players below before confirming.</p>
               <div className="standings-list">
                 {roundElimination.eliminatedCandidates.map((p) => (
                   <div className="standing-row" key={p.id}>
@@ -23,7 +23,7 @@ export default function HostRoundBreak({ round, settings, roundElimination, elim
                   </div>
                 ))}
               </div>
-              <Button type="button" variant="danger" full style={{ marginTop: 12 }} onClick={() => action("confirm_eliminations")}>
+              <Button type="button" variant="danger" full className="host-elimination-confirm" onClick={() => action("confirm_eliminations")}>
                 Confirm Elimination ({roundElimination.eliminatedCandidates.length})
               </Button>
             </div>
@@ -37,7 +37,7 @@ export default function HostRoundBreak({ round, settings, roundElimination, elim
           <Button
             type="button"
             variant="danger" full
-            style={{ marginTop: 10 }}
+            className="host-round-break-end"
             onClick={() => {
               if (window.confirm("End the quiz now? The current standings will be finalized and participants will move to the results screen.")) {
                 action("end_quiz");
