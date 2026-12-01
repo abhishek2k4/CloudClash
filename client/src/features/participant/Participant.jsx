@@ -217,6 +217,8 @@ export default function Participant({
     };
   }, [apply, autoJoin, onJoinFailure]);
 
+  useParticipantClock({ question, status, pendingResult, serverClockOffsetRef, setSeconds, setResult, setPendingResult });
+
   const join = useCallback((e) => {
     e?.preventDefault();
     if (!name.trim() || !code.trim()) {
