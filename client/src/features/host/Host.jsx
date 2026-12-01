@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import "./Host.css";
 import { socket } from "../../services/socket";
 import { getSession } from "../../services/auth";
 import HostRoomSetup from "./components/HostRoomSetup";
