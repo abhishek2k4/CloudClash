@@ -639,6 +639,7 @@ export default function Host({ onHome, onActivityChange }) {
   if (stage === "method") {
     return (
       <HostMethodSelection
+        requestHome={requestHome}
         roomName={roomName}
         roomCode={roomCode}
         rounds={rounds}
