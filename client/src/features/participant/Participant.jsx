@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import "./Participant.css";
 import { socket } from "../../services/socket";
 import { getSession } from "../../services/auth";
 import getInitials from "../../shared/utils/getInitials";
