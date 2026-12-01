@@ -70,11 +70,11 @@ export default function LandingPage({
             </div>
             <div className="field-group">
               <label className="field-label" htmlFor="landing-code">Room code</label>
-              <Input id="landing-code" className="input-control input-code" placeholder="ENTER CODE" maxLength={12} value={prefillJoin.code} onChange={(e) => setPrefillJoin((state) => ({ ...state, code: e.target.value.toUpperCase() }))} />
+              <Input id="landing-code" className="input-code" placeholder="ENTER CODE" maxLength={12} value={prefillJoin.code} onChange={(e) => setPrefillJoin((state) => ({ ...state, code: e.target.value.toUpperCase() }))} />
             </div>
             <div className="field-group">
               <label className="field-label" htmlFor="landing-name">{profile.gameName ? "Saved game name" : "Display name"}</label>
-              <Input id="landing-name" className="input-control" placeholder="Enter your name" maxLength={40} value={prefillJoin.name} onChange={(e) => setPrefillJoin((state) => ({ ...state, name: e.target.value }))} />
+              <Input id="landing-name" placeholder="Enter your name" maxLength={40} value={prefillJoin.name} onChange={(e) => setPrefillJoin((state) => ({ ...state, name: e.target.value }))} />
             </div>
             <Button type="submit" variant="primary" full>Enter the arena <span aria-hidden="true">→</span></Button>
             <p className="entry-footnote">Joining as a player? No account needed.</p>
