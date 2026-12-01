@@ -8,6 +8,7 @@ import ParticipantQuestionView from "./components/ParticipantQuestionView";
 import ParticipantJoiningScreen from "./components/ParticipantJoiningScreen";
 import ParticipantCancelledScreen from "./components/ParticipantCancelledScreen";
 import ParticipantFinalReport from "./components/ParticipantFinalReport";
+import ParticipantScoreboard from "./components/ParticipantScoreboard";
 
 
 
@@ -471,53 +472,9 @@ export default function Participant({
         />
       )}
 
-      {/* {status === "finished" && (
-        <section className="surface-card finished-telemetry-card">
-          <p className="eyebrow">FINAL TELEMETRY</p>
-          <h2>Match Complete</h2>
-          <p className="muted" style={{ marginTop: 6 }}>
-            Final scores have been recorded. Check your placement below.
-          </p>
-        </section>
-      )} */}
-
       {status === "finished" && resultsRevealed && leaderboard.length >= 3 && <div className="confetti-overlay" aria-hidden="true">{Array.from({ length: 42 }, (_, i) => <i key={i} style={{ "--confetti-x": `${(i * 37) % 100}%`, "--confetti-delay": `${(i % 9) * -0.37}s`, "--confetti-duration": `${4 + (i % 5)}s`, "--confetti-rotation": `${i * 47}deg` }} />)}</div>}
       {(status === "round_break" || (status === "finished" && resultsRevealed)) && (
-        <section className={`surface-card ${status === "finished" ? "finished-scoreboard-card" : ""}`}>
-          <p className="eyebrow">SCOREBOARD</p>
-          <h2>{status === "finished" ? "Final Standings" : "Current Standings"}</h2>
-
-          {leaderboard.length >= 3 && (
-            <div className="podium-grid">
-              {[leaderboard[1], leaderboard[0], leaderboard[2]].map((p, idx) => {
-                const actualRank = idx === 0 ? 2 : idx === 1 ? 1 : 3;
-                return (
-                  <div className={`podium-slot rank-${actualRank}`} key={p.id}>
-                    <span className="podium-rank">#{String(actualRank).padStart(2, "0")}</span>
-                    <span className="avatar-monogram">{getInitials(p.name)}</span>
-                    <span className="podium-name">{actualRank === 1 ? "👑 " : ""}{p.name}</span>
-                    <span className="podium-score">{Number(p.score).toFixed(2)} pts</span>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-
-          <div className="standings-list">
-            {leaderboard.map((p) => (
-              <div className="standing-row" key={p.id}>
-                <div className="standing-left">
-                  <span className="standing-rank">#{String(p.rank).padStart(2, "0")}</span>
-                  <span className="avatar-monogram">{getInitials(p.name)}</span>
-                  <strong>
-                    {p.rank === 1 ? "👑 " : ""}{p.name} {p.id === participant.id ? "(You)" : ""} {p.eliminated ? "(Eliminated)" : ""}
-                  </strong>
-                </div>
-                <span className="standing-score">{Number(p.score).toFixed(2)} pts</span>
-              </div>
-            ))}
-          </div>
-        </section>
+        <ParticipantScoreboard status={status} leaderboard={leaderboard} participant={participant} />
       )}
 
       {error && <div className="error-banner">{error}</div>}
