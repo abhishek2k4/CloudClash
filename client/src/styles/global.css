@@ -2539,3 +2539,11 @@ html:has(.landing-shell) {
   box-sizing: border-box;
   padding-inline: clamp(18px, 3vw, 48px);
 }
+
+
+/* Participant full-bleed shells should not inherit the generic app-shell top inset. */
+.app-shell.ready-lobby-screen,
+.app-shell.participant-live-screen,
+.app-shell.participant-finished-screen {
+  padding-top: 0 !important;
+}

@@ -1018,3 +1018,28 @@
     padding: 10px 11px;
   }
 }
+
+
+/* Participant live card: keep the question surface on the light event palette. */
+.participant-live-screen .participant-question-card {
+  background: var(--cc-surface) !important;
+  color: var(--cc-ink);
+}
+
+/* Vertically center option content, including wrapped answer text. */
+.participant-live-screen .participant-question-card .option-tile {
+  align-items: center;
+}
+
+.participant-live-screen .participant-question-card .option-key {
+  margin-top: 0;
+  align-self: center;
+}
+
+.participant-live-screen .participant-question-card .option-text {
+  align-self: center;
+}
+
+.participant-live-screen .participant-question-card .option-feedback {
+  align-self: center;
+}
