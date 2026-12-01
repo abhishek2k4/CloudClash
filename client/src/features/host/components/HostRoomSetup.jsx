@@ -35,12 +35,12 @@ return (
         </header>
         <section className="host-flow-card host-room-form">
           <FormField id="room-name-input" label="Room Title">
-            <Input id="room-name-input" className="input-control" autoFocus maxLength={60}
+            <Input id="room-name-input" autoFocus maxLength={60}
               placeholder="e.g. CLOUD CLASH FINALS" value={roomName}
               onChange={(e) => setRoomName(e.target.value)} />
           </FormField>
           <FormField id="round-count-input" label="Number of Rounds">
-            <Select id="round-count-input" className="select-control" value={rounds}
+            <Select id="round-count-input" value={rounds}
               onChange={(e) => {
                 const next = Number(e.target.value);
                 setRounds(next);
